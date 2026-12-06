@@ -51,12 +51,14 @@ external validation under reduced genomic coverage.
 | `raw_cnn_ablation.py` | ntCNN training |
 | `evaluate_raw_cnn_external.py` | External validation of ntCNN |
 | `ml_baseline_seeds.py` | Classical ML baselines (LR, RF, XGBoost) |
-| `Flavi_training_data_dedup.csv` | Curated dataset (6,302 training / 1,576 held-out after split) |
+| `Flavi_training_data_dedup.zip` | Curated dataset (6,302 training / 1,576 held-out after split) |
 | `flavi_raw_test_70_90_dedup.csv` | External test set, 70–90% genomic coverage |
 | `flavi_raw_test_50_70_dedup.csv` | External test set, 50–70% genomic coverage |
 | `flavi_raw_test_20_50_dedup.csv` | External test set, 20–50% genomic coverage |
 
 ## How to reproduce
+
+Unzip `Flavi_training_data_dedup.zip` first; it contains `Flavi_training_data_dedup.csv`.
 
 All runs use the same stratified split (seed 5691). Stochastic models are trained
 with seeds 0–4.
