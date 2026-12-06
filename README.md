@@ -33,10 +33,9 @@ evaluation protocol. Stochastic models are trained across five random seeds.
 
 ## Relationship to the original DiCNN-UniK
 
-The DiCNN-UniK architecture, original data and training scripts are available at
-https://github.com/AfsheenShahid/DiCNN-UniK. This repository extends that work
-with updated datasets, standardized data partitions, additional baseline models,
-multi-seed experiments and external validation.
+The original DiCNN-UniK architecture and training scripts are available at https://github.com/AfsheenShahid/DiCNN-UniK.
+
+This repository provides the re-curated datasets and updated data partitions used in this study, together with additional baseline models, multi-seed experiments and external validation under reduced genomic coverage.
 
 ## Repository structure
 
