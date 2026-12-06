@@ -3,7 +3,7 @@
 Code and experimental resources for the paper:
 
 **Fast and alignment-free flavivirus classification from low-coverage genomes**
-[Authors] · *NAR Genomics and Bioinformatics* (submitted)
+
 
 ## Overview
 
