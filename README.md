@@ -4,7 +4,6 @@ Code and experimental resources for the paper:
 
 **Fast and alignment-free flavivirus classification from low-coverage genomes**
 
-
 ## Overview
 
 DiCNN-UniK is a dual-input convolutional neural network that combines unique k-mer
@@ -34,8 +33,8 @@ evaluation protocol. Stochastic models are trained across five random seeds.
 
 ## Relationship to the original DiCNN-UniK
 
-The DiCNN-UniK architecture and its original training implementation were
-introduced in [earlier study / repository link]. This repository extends that work
+The DiCNN-UniK architecture, original data and training scripts are available at
+https://github.com/AfsheenShahid/DiCNN-UniK. This repository extends that work
 with updated datasets, standardized data partitions, additional baseline models,
 multi-seed experiments and external validation.
 
@@ -51,4 +50,5 @@ If you use this code, please cite:
 
 ## License
 
-[License]
+This project is licensed under the GPL-3.0 License, consistent with the original
+DiCNN-UniK repository.
