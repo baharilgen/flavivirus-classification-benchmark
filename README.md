@@ -1,32 +1,53 @@
-# Flavivirus Classification Benchmark
+# DiCNN-UniK
 
-This repository contains the code and experimental resources for a comparative benchmark of alignment-free flavivirus classification methods under varying levels of genomic coverage.
+Code and experimental resources for the paper:
+
+**Fast and alignment-free flavivirus classification from low-coverage genomes**
+[Authors] · *NAR Genomics and Bioinformatics* (submitted)
 
 ## Overview
 
-The study systematically evaluates deep learning and conventional machine learning approaches using consistent data partitions and evaluation protocols.
+DiCNN-UniK is a dual-input convolutional neural network that combines unique k-mer
+representations for alignment-free classification of flavivirus genomes. This
+repository provides the implementation and the full experimental setup used to
+evaluate the model under varying levels of genomic coverage.
 
-The benchmark includes:
+All models are trained and evaluated on identical data partitions using a common
+evaluation protocol. Stochastic models are trained across five random seeds.
 
-- **DiCNN-UniK:** Original dual-branch architecture and single-branch ablations.
-- **Raw CNN:** Nucleotide-level convolutional neural network.
-- **Classical machine learning:** Logistic Regression, Random Forest, and XGBoost using k-mer count representations.
-- **HyenaDNA:** Fine-tuned pretrained genomic foundation model.
+## Models
 
-Experiments include internal held-out evaluation, external validation under reduced genomic coverage, and repeated training across five random seeds for stochastic models.
+| Model | Description |
+|---|---|
+| **DiCNN-UniK** | Dual-branch architecture, with single-branch ablations |
+| **Raw CNN** | Convolutional network on nucleotide-level input |
+| **Classical ML** | Logistic Regression, Random Forest and XGBoost on k-mer counts |
+| **HyenaDNA-TM** | Fine-tuned pretrained genomic foundation model |
 
-## Relationship to the Original DiCNN-UniK
+## Evaluation
 
-This benchmark builds upon the original DiCNN-UniK architecture and training implementation developed in the earlier study.
+- Internal held-out evaluation
+- External validation on low-coverage genomes (three coverage ranges)
+- Multi-seed training (five seeds) for stochastic models
+- Runtime and computational cost comparison
 
-The present work extends the experimental evaluation through additional baseline models, updated datasets, standardized data partitions, multi-seed experiments, and comparative analysis.
+## Relationship to the original DiCNN-UniK
 
-The original implementation and publication will be linked and cited here.
+The DiCNN-UniK architecture and its original training implementation were
+introduced in [earlier study / repository link]. This repository extends that work
+with updated datasets, standardized data partitions, additional baseline models,
+multi-seed experiments and external validation.
 
-## Repository Structure
+## Repository structure
 
-Code, experimental configurations, dataset documentation, and results will be organized and added as the repository is prepared for public release.
+*To be added.*
 
-## Availability
+## Citation
 
-The repository is currently under preparation. Code and documentation will be made available following verification of reproducibility and applicable licensing and data-sharing requirements.
+If you use this code, please cite:
+
+[Citation will be added upon publication.]
+
+## License
+
+[License]
