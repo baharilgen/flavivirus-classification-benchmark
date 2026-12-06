@@ -5,8 +5,7 @@ Confusion matrix and ROC curves for the five-seed ensemble of a model on one
 test set (Supplementary Figures S2-S4). The ensemble prediction is the mean
 predicted probability across seeds.
 
-Works with the probabilities saved by hyenadna_tm.py (one file per seed) and by
-evaluate_external.py (one file with all seeds stacked).
+Uses the per-seed probabilities saved by hyenadna_tm.py.
 
 Usage:
     python plot_ensemble.py \
