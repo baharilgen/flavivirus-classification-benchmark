@@ -1,4 +1,4 @@
-# DiCNN-UniK
+# Flavivirus Classification Benchmark
 
 Code and experimental resources for the paper:
 
