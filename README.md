@@ -20,7 +20,7 @@ evaluation protocol. Stochastic models are trained across five random seeds.
 | Model | Description |
 |---|---|
 | **DiCNN-UniK** | Dual-branch architecture, with single-branch ablations |
-| **Raw CNN** | Convolutional network on nucleotide-level input |
+| **ntCNN** | Convolutional network on nucleotide-level input |
 | **Classical ML** | Logistic Regression, Random Forest and XGBoost on k-mer counts |
 | **HyenaDNA-TM** | Fine-tuned pretrained genomic foundation model |
 
