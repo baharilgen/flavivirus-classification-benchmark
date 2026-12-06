@@ -6,10 +6,10 @@ Code and experimental resources for the paper:
 
 ## Overview
 
-DiCNN-UniK is a dual-input convolutional neural network that combines unique k-mer
-representations for alignment-free classification of flavivirus genomes. This
-repository provides the implementation and the full experimental setup used to
-evaluate the model under varying levels of genomic coverage.
+DiCNN-UniK is a dual-input convolutional neural network built on universal k-mer
+libraries for alignment-free classification of flavivirus genomes. This repository
+provides the implementation and the full experimental setup used to evaluate the
+model under varying levels of genomic coverage.
 
 All models are trained and evaluated on identical data partitions using a common
 evaluation protocol. Stochastic models are trained across five random seeds.
@@ -33,19 +33,102 @@ evaluation protocol. Stochastic models are trained across five random seeds.
 
 ## Relationship to the original DiCNN-UniK
 
-The original DiCNN-UniK architecture and training scripts are available at https://github.com/AfsheenShahid/DiCNN-UniK.
+The original DiCNN-UniK architecture and training scripts are available at
+https://github.com/AfsheenShahid/DiCNN-UniK.
 
-This repository provides the re-curated datasets and updated data partitions used in this study, together with additional baseline models, multi-seed experiments and external validation under reduced genomic coverage.
+This repository provides the re-curated datasets and updated data partitions used
+in this study, together with additional baseline models, multi-seed experiments and
+external validation under reduced genomic coverage.
 
 ## Repository structure
 
-*To be added.*
+| File | Purpose |
+|---|---|
+| `model_architecture.py` | DiCNN-UniK architecture (from the original repository) |
+| `train_and_evaluate.py` | Training with stratified split (seed 5691) and per-seed evaluation |
+| `analyze_seeds.py` | Aggregates results across seeds (mean ± SD) |
+| `evaluate_external.py` | External validation of DiCNN-UniK and its ablations |
+| `raw_cnn_ablation.py` | ntCNN training |
+| `evaluate_raw_cnn_external.py` | External validation of ntCNN |
+| `ml_baseline_seeds.py` | Classical ML baselines (LR, RF, XGBoost) |
+| `Flavi_training_data_dedup.csv` | Curated dataset (6,302 training / 1,576 held-out after split) |
+| `flavi_raw_test_70_90_dedup.csv` | External test set, 70–90% genomic coverage |
+| `flavi_raw_test_50_70_dedup.csv` | External test set, 50–70% genomic coverage |
+| `flavi_raw_test_20_50_dedup.csv` | External test set, 20–50% genomic coverage |
+
+## How to reproduce
+
+All runs use the same stratified split (seed 5691). Stochastic models are trained
+with seeds 0–4.
+
+### DiCNN-UniK (dual input, k = 5 and k = 6)
+
+```bash
+for s in 0 1 2 3 4; do
+  python train_and_evaluate.py --data_path Flavi_training_data_dedup.csv \
+    --k_sizes 5 6 --model_name DiCNN_dual --seed $s
+done
+python analyze_seeds.py --model_name DiCNN_dual
+python evaluate_external.py --model_name DiCNN_dual --k_sizes 5 6 \
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --out results_dual
+```
+
+### CNN-UniK k=5 (single-input ablation)
+
+```bash
+for s in 0 1 2 3 4; do
+  python train_and_evaluate.py --data_path Flavi_training_data_dedup.csv \
+    --k_sizes 5 --model_name DiCNN_k5 --seed $s
+done
+python analyze_seeds.py --model_name DiCNN_k5
+python evaluate_external.py --model_name DiCNN_k5 --k_sizes 5 \
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --out results_k5
+```
+
+### CNN-UniK k=6 (single-input ablation)
+
+```bash
+for s in 0 1 2 3 4; do
+  python train_and_evaluate.py --data_path Flavi_training_data_dedup.csv \
+    --k_sizes 6 --model_name DiCNN_k6 --seed $s
+done
+python analyze_seeds.py --model_name DiCNN_k6
+python evaluate_external.py --model_name DiCNN_k6 --k_sizes 6 \
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --out results_k6
+```
+
+### ntCNN (nucleotide-level CNN)
+
+```bash
+for s in 0 1 2 3 4; do
+  python raw_cnn_ablation.py --data_path Flavi_training_data_dedup.csv \
+    --representation embedding --output_dir RawCNN --seed $s
+done
+python evaluate_raw_cnn_external.py --model_name RawCNN --representation embedding \
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --out results_rawcnn
+```
+
+### Classical ML baselines
+
+```bash
+python ml_baseline_seeds.py \
+  --train_path Flavi_training_data_dedup.csv \
+  --external flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --seeds 0 1 2 3 4 \
+  --out results_ml
+```
+
+### HyenaDNA-TM
+
+*Fine-tuning code to be added.*
 
 ## Citation
 
-If you use this code, please cite:
-
-[Citation will be added upon publication.]
+Citation will be added upon publication.
 
 ## License
 
