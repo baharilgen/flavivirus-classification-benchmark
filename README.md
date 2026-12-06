@@ -108,4 +108,29 @@ for s in 0 1 2 3 4; do
     --representation embedding --output_dir RawCNN --seed $s
 done
 python evaluate_raw_cnn_external.py --model_name RawCNN --representation embedding \
-  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --out results_rawcnn
+```
+
+### Classical ML baselines
+
+```bash
+python ml_baseline_seeds.py \
+  --train_path Flavi_training_data_dedup.csv \
+  --external flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --seeds 0 1 2 3 4 \
+  --out results_ml
+```
+
+### HyenaDNA-TM
+
+*Fine-tuning code to be added.*
+
+## Citation
+
+Citation will be added upon publication.
+
+## License
+
+This project is licensed under the GPL-3.0 License, consistent with the original
+DiCNN-UniK repository.
