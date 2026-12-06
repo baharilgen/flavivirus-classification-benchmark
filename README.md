@@ -21,7 +21,7 @@ evaluation protocol. Stochastic models are trained across five random seeds.
 | **DiCNN-UniK** | Dual-input CNN with k = 5 and k = 6 branches |
 | **CNN-UniK k=5 / k=6** | Single-input ablations |
 | **ntCNN** | Nucleotide-level CNN without k-mer encoding |
-| **Classical ML** | Logistic Regression, Random Forest and XGBoost on k-mer counts |
+| **Classical ML** | Logistic Regression, Random Forest and XGBoost on k-mer frequencies |
 | **HyenaDNA-TM** | Fine-tuned HyenaDNA genomic foundation model |
 
 ## Evaluation
@@ -46,7 +46,7 @@ external validation under reduced genomic coverage.
 |---|---|
 | `model_architecture.py` | DiCNN-UniK architecture (from the original repository) |
 | `train_and_evaluate.py` | Training with stratified split (seed 5691) and per-seed evaluation |
-| `analyze_seeds.py` | Aggregates results across seeds (mean ± SD) |
+| `analyze_seeds.py` | Aggregates results across seeds (mean ± SD and ensemble) |
 | `evaluate_external.py` | External validation of DiCNN-UniK and its ablations |
 | `raw_cnn_ablation.py` | ntCNN training |
 | `evaluate_raw_cnn_external.py` | External validation of ntCNN |
@@ -66,10 +66,10 @@ with seeds 0–4.
 ```bash
 for s in 0 1 2 3 4; do
   python train_and_evaluate.py --data_path Flavi_training_data_dedup.csv \
-    --k_sizes 5 6 --model_name DiCNN_dual --seed $s
+    --k_sizes 5 6 --model_name DiCNN --seed $s
 done
-python analyze_seeds.py --model_name DiCNN_dual
-python evaluate_external.py --model_name DiCNN_dual --k_sizes 5 6 \
+python analyze_seeds.py --model_name DiCNN
+python evaluate_external.py --model_name DiCNN --k_sizes 5 6 \
   --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
   --out results_dual
 ```
@@ -108,29 +108,4 @@ for s in 0 1 2 3 4; do
     --representation embedding --output_dir RawCNN --seed $s
 done
 python evaluate_raw_cnn_external.py --model_name RawCNN --representation embedding \
-  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
-  --out results_rawcnn
-```
-
-### Classical ML baselines
-
-```bash
-python ml_baseline_seeds.py \
-  --train_path Flavi_training_data_dedup.csv \
-  --external flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
-  --seeds 0 1 2 3 4 \
-  --out results_ml
-```
-
-### HyenaDNA-TM
-
-*Fine-tuning code to be added.*
-
-## Citation
-
-Citation will be added upon publication.
-
-## License
-
-This project is licensed under the GPL-3.0 License, consistent with the original
-DiCNN-UniK repository.
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv
