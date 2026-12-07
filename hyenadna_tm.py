@@ -9,8 +9,8 @@ The backbone output is summarised by masked max pooling over all sequence
 positions (padding excluded) and passed to a linear classification layer.
 
 Data:
-    train_10_dedup.csv / test_10_dedup.csv are the same stratified 80/20 split
-    (split seed 5691) used for all other models; see make_split() below.
+    make_split() below recreates in memory the same stratified 80/20 split
+    (split seed 5691) used for all other models.
     10% of the training partition is held out for validation (split seed 5691).
 
 Usage:
