@@ -128,12 +128,14 @@ python ml_baseline_seeds.py \
 
 ### HyenaDNA-TM 
 
+```bash
 pip install "transformers==4.57.6"
 for s in 0 1 2 3 4; do
   python hyenadna_tm.py --data_path Flavi_training_data_dedup.csv --seed $s \
     --external flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
     --out results_hyenadna
-done 
+done
+```
 
 ## Citation
 
