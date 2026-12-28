@@ -141,7 +141,7 @@ done
 
 If you use this code, please cite the preprint:
 
-Shahid A, İlgen B, Ulrich J-U, Kühnert D. Fast and alignment-free flavivirus classification from low-coverage genomes. bioRxiv, 2026. doi:10.64898/2026.02.20.706982
+Shahid A, İlgen B, Ulrich J-U, Kühnert D. Fast and alignment-free flavivirus classification from low-coverage genomes. bioRxiv, 2026. [doi:10.64898/2026.02.20.706982](https://doi.org/10.64898/2026.02.20.706982)
 
 ```bibtex
 @article{Shahid2026flavivirus,
