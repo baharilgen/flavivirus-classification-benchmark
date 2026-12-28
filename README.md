@@ -65,6 +65,16 @@ Unzip `Flavi_training_data_dedup.zip` first; it contains `Flavi_training_data_de
 All runs use the same stratified split (seed 5691). Stochastic models are trained
 with seeds 0–4.
 
+### Pre-trained weights
+
+Pre-trained DiCNN-UniK weights for all five seeds are provided in the `models/` folder. Keep the folder and file names unchanged, since `evaluate_external.py` loads them from this structure. To reproduce the external validation without retraining, copy the five `DiCNN_dual_seed*_artifacts` folders next to the test CSV files and run:
+
+```bash
+python evaluate_external.py --model_name DiCNN_dual --k_sizes 5 6 \
+  --files flavi_raw_test_70_90_dedup.csv flavi_raw_test_50_70_dedup.csv flavi_raw_test_20_50_dedup.csv \
+  --out results_external
+```
+
 ### DiCNN-UniK (dual input, k = 5 and k = 6)
 
 ```bash
