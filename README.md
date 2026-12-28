@@ -139,7 +139,22 @@ done
 
 ## Citation
 
-Citation will be added upon publication.
+Citation
+
+If you use this code, please cite the preprint:
+
+Shahid A, İlgen B, Ulrich J-U, Kühnert D. Fast and alignment-free flavivirus classification from low-coverage genomes. bioRxiv, 2026. doi:10.64898/2026.02.20.706982
+
+bibtex
+@article{Shahid2026flavivirus,
+  author    = {Shahid, Afsheen and {\.I}lgen, Bahar and Ulrich, Jens-Uwe and K{\"u}hnert, Denise},
+  title     = {Fast and alignment-free flavivirus classification from low-coverage genomes},
+  journal   = {bioRxiv},
+  year      = {2026},
+  doi       = {10.64898/2026.02.20.706982},
+  note      = {Preprint, version 2},
+  publisher = {Cold Spring Harbor Laboratory}
+}
 
 ## License
 
