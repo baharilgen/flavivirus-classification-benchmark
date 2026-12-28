@@ -57,6 +57,7 @@ external validation under reduced genomic coverage.
 | `flavi_raw_test_20_50_dedup.csv` | External test set, 20–50% genomic coverage |
 | `hyenadna_tm.py` | HyenaDNA-TM fine-tuning (masked max pooling) and evaluation |
 | `plot_ensemble.py` | Confusion matrices and ROC curves of the HyenaDNA-TM five-seed ensemble |
+| `models/` | Pre-trained DiCNN-UniK weights and tokenizers for seeds 0–4 |
 
 ## How to reproduce
 
